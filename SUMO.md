@@ -20,6 +20,7 @@
 - Màn học một trang, nút xác nhận ở đáy.
 - PWA, ngoại tuyến, chuyển tiến độ qua liên kết hoặc JSON.
 - Đồng bộ tự động bằng Firebase Firestore (REST, không SDK), mã ghép nối 24 ký tự, bản sau cùng thắng, không đồng bộ PIN. Mẹ đã duyệt; iPhone dùng Safari.
+- Luyện thi Cambridge (2026-12-04): tab `#exam`, tách khỏi 100 cấp. Starters xong bản nháp: 279 từ (233 từ dùng lại ID cốt lõi, 46 từ mới `YS-nnn`), 20 bộ từ, 15 mẫu câu ngữ pháp (chọn, điền, xếp câu). Mở hết từ đầu. Tiến độ lưu ở `state.exam` (mặc định có sẵn trong `normalize`), mức thành thạo từ dùng chung `mastery`. Movers, Flyers làm sau.
 - Mốc `main` hiện tại: PR #2 đã merge (commit `1fb802b`).
 
 ## Bản đồ
@@ -35,10 +36,13 @@
 | Đồng bộ tự động (Firebase) | `src/sync.js`, `src/sync-config.js`, `docs/dong-bo-firebase.md` |
 | Nội dung bài học (50 cấp) | `data/curriculum.json` |
 | Cấp ôn tập 51–100 | `src/review-levels.js` |
+| Luyện thi Starters (dữ liệu, ngữ pháp) | `data/yle.json`, `src/exam.js`, `src/app.js` (examHub, gramQ) |
 | Cache ngoại tuyến | `sw.js`, `manifest.webmanifest` |
 | Kiểm thử | `tests/` |
 
 ## Việc tiếp theo
+- Đối chiếu `data/yle.json` với danh sách Cambridge chính thức (Starters soạn từ trí nhớ; host cambridgeenglish.org bị chặn trong phiên làm việc). Mẹ gửi file PDF thì tôi đối chiếu.
+- Làm Movers rồi Flyers (cùng định dạng `yle.json`, thêm khóa `movers`, `flyers` và dòng trong `LEVELS` của `src/exam.js`).
 - Chờ `projectId` và `apiKey` Firebase của mẹ để điền `src/sync-config.js`, rồi mẹ thử trên iPhone thật.
 - Mẹ nghe thử giọng mẫu cấp 6–50 và báo từ cần sửa IPA/gợi âm.
 - Thử trên iPhone thật: màn hình gõ chữ của câu đục lỗ và thiếu chữ cái.

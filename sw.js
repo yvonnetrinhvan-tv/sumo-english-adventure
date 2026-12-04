@@ -1,5 +1,5 @@
 const CACHE='sumo-static-v1';
-const FILES=['./','./index.html','./manifest.webmanifest','./src/app.js','./src/engine.js','./src/pets.js','./src/vocab.js','./src/illustration.js','./src/transfer.js','./src/sync.js','./src/review-levels.js','./src/sync-config.js','./src/style.css','./data/curriculum.json','./icons/sumo-192.png','./icons/sumo-512.png','./icons/apple-touch-icon.png'];
+const FILES=['./','./index.html','./manifest.webmanifest','./src/app.js','./src/engine.js','./src/pets.js','./src/vocab.js','./src/illustration.js','./src/transfer.js','./src/sync.js','./src/review-levels.js','./src/sync-config.js','./src/exam.js','./src/style.css','./data/curriculum.json','./data/yle.json','./icons/sumo-192.png','./icons/sumo-512.png','./icons/apple-touch-icon.png'];
 // Mạng trước, bản lưu sau: bản mới có hiệu lực ngay lần mở kế tiếp, mất mạng vẫn học được.
 self.addEventListener('install',event=>{self.skipWaiting();event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('sumo-static-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
