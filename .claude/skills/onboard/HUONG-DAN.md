@@ -8,7 +8,7 @@
 
 ## Cách gọi
 - Gõ `/onboard` trong ô chat của Claude Code.
-- Có thể kèm yêu cầu riêng, ví dụ: `/onboard 5 ngày` hoặc `/onboard chỉ phần telesale`.
+- Có thể kèm yêu cầu riêng, ví dụ: `/onboard 2 tuần` hoặc `/onboard chỉ phần telesale`.
 
 ## Dữ liệu và kết quả
 - Dữ liệu thị trường đọc từ: C:\Users\admin\Desktop\Agent\ChungKhoanVN
